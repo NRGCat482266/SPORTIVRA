@@ -24,16 +24,12 @@
   const catalog = groups.flatMap(([country, zone, code, leagues]) => leagues.map((league, index) =>
     ({sport, country, tier: index + 1, league, zone, code: code + '.' + (index + 1)})));
   const otherCatalog = [
-    {sport:'Koszykówka',country:'USA',tier:1,league:'NBA',provider:'espn',code:'basketball/nba'},
-    {sport:'Koszykówka',country:'USA',tier:1,league:'WNBA',provider:'espn',code:'basketball/wnba'},
-    {sport:'Koszykówka',country:'USA',tier:2,league:'NCAA',provider:'espn',code:'basketball/mens-college-basketball'},
-    {sport:'Koszykówka',country:'USA',tier:2,league:'NBA G League',provider:'espn',code:'basketball/nba-development'},
     {sport:'Formuła 1',country:'Świat',tier:1,league:'Formula 1',provider:'jolpica',code:'f1'},
   ];
   catalog.push(...otherCatalog);
   // Public feeds with an implemented schedule: OpenFootball, ESPN and Jolpica.
   // Unsupported TheSportsDB-only sports are omitted from the player selectors.
-  const sports=[sport,'Koszykówka','Formuła 1'];
+  const sports=[sport,'Formuła 1'];
   const normalize = value => String(value ?? '').toLowerCase().normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
   const aliases = {

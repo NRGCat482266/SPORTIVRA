@@ -11,7 +11,7 @@
   const publicSports=source==='stored'?[]:(publicFeed()?.sports || []);
   const canonicalSport=value=>{const key=fixtureKey(value);const map={soccer:'Piłka nożna',football:'Piłka nożna','pilka nozna':'Piłka nożna',basketball:'Koszykówka','koszykowka':'Koszykówka',volleyball:'Siatkówka','siatkowka':'Siatkówka',handball:'Piłka ręczna','pilka reczna':'Piłka ręczna',esports:'Esport',esport:'Esport','formula 1':'Formuła 1',f1:'Formuła 1',tennis:'Tenis',tenis:'Tenis',skiing:'Narty',narty:'Narty'};return map[key]||null};
   const normalizeCatalog=rows=>(rows||[]).map(item=>({...item,sport:canonicalSport(item.sport)})).filter(item=>item.sport);
-  const supportedSport=value=>['Piłka nożna','Koszykówka','Formuła 1'].includes(canonicalSport(value));
+  const supportedSport=value=>['Piłka nożna','Formuła 1'].includes(canonicalSport(value));
   const allCatalog=[...normalizeCatalog(publicCatalog),...normalizeCatalog(dbData?.league_catalog)].filter(item=>supportedSport(item.sport));
   const sportRows=allCatalog.filter(item=>!state.sport||item.sport===canonicalSport(state.sport));
   const tierRows=sportRows.filter(item=>!state.tier||String(item.tier)===state.tier);
@@ -53,7 +53,7 @@
   search.placeholder=activeSport==='Formuła 1'?'Grand Prix lub sesja':'Drużyna, zawodnik lub liga';
   filters.append(search);
   filters.append(select('Sport',state.sport,state.sports,'Wszystkie sporty',v=>{state.sport=v;state.country='';state.tier='';state.league='';state.session='';state.page=0;load()}));
-  if(!state.sport||['Piłka nożna','Koszykówka'].includes(activeSport)){
+  if(!state.sport||activeSport==='Piłka nożna'){
    const tier=el('select');tier.setAttribute('aria-label','Poziom ligi');tier.append(option('','Wszystkie poziomy'),option('1','Liga 1'),option('2','Liga 2'),option('3','Liga 3'));tier.value=state.tier;tier.addEventListener('change',()=>{state.tier=tier.value;state.league='';state.page=0;load()});filters.append(tier);
   }
   if(activeSport!=='Formuła 1'&&state.countries.length)filters.append(select('Kraj',state.country,state.countries,'Wszystkie kraje',v=>{state.country=v;state.league='';state.page=0;load()}));
@@ -215,7 +215,7 @@
       const stored=result||{rows:[],total:0,days:{},sports:[],countries:[],leagues:[],league_catalog:[]};
       if(publicResult.unavailable&&!publicResult.total&&!stored.total)throw Error(info);
       const canonical=s=>{const k=fixtureKey(s);const aliases={soccer:'Piłka nożna',football:'Piłka nożna','pilka nozna':'Piłka nożna',basketball:'Koszykówka','koszykowka':'Koszykówka',volleyball:'Siatkówka','siatkowka':'Siatkówka',handball:'Piłka ręczna','pilka reczna':'Piłka ręczna',esports:'Esport',esport:'Esport','formula 1':'Formuła 1',f1:'Formuła 1',tennis:'Tenis',skiing:'Narty',narty:'Narty'};return aliases[k]||null};
-      const supported=s=>['Piłka nożna','Koszykówka','Formuła 1'].includes(s);
+      const supported=s=>['Piłka nożna','Formuła 1'].includes(s);
       const cleanRows=rows=>(rows||[]).map(row=>({...row,sport:canonical(row.sport)})).filter(row=>supported(row.sport));
       const cleanCatalog=rows=>(rows||[]).map(row=>({...row,sport:canonical(row.sport)})).filter(row=>supported(row.sport));
       const combined=mergeFixtureRows(cleanRows(stored.rows),cleanRows(publicResult.rows));
