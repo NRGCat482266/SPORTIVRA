@@ -114,10 +114,7 @@
    if(m.source_score_home!=null&&m.source_score_away!=null)detail.append(el('p',`Wynik dostawcy: ${m.source_score_home} : ${m.source_score_away}${m.status!=='finished'?' (niepotwierdzony do rozliczenia)':''}`));
    if(m.score_home!=null&&m.score_away!=null)detail.append(el('p',`${m.source_provider==='openfootball'?'Wynik':'Wynik zatwierdzony'}: ${m.score_home} : ${m.score_away}`));else if(m.result)detail.append(el('p',`Rozstrzygnięcie: ${m.result}`));
    if(m.participants_search)detail.append(el('p',`Zawodnicy: ${m.participants_search}`));
-   const kickoff=Date.parse(m.starts_at||'');
-   const hasOdds=[m.odds_1,m.odds_x,m.odds_2].some(value=>value!=null&&Number.isFinite(Number(value))&&Number(value)>=1);
-   const hasBetMarket=Number.isSafeInteger(Number(m.id))&&m.betting_enabled===true&&hasOdds&&m.status==='scheduled'&&!m.source_needs_review&&(!m.source_status||m.source_status==='scheduled')&&Number.isFinite(kickoff)&&kickoff>Date.now();
-   if(hasBetMarket){const bet=button('🎯 Obstaw ten mecz',()=>{if(window.SV27BetsEntry?.openFixture)window.SV27BetsEntry.openFixture(m);else alert('Moduł kuponów nie został wczytany. Odśwież stronę i spróbuj ponownie.')});detail.append(bet)}
+   if(phase(m)==='scheduled'){const bet=button('🎯 Obstaw',()=>{if(window.SV27BetsEntry?.openFixture)window.SV27BetsEntry.openFixture(m);else alert('Moduł kuponów nie został wczytany. Odśwież stronę i spróbuj ponownie.')});detail.append(bet)}
    container.append(detail)}
   const controls=el('div',null,'sv27-cal-row');controls.append(button('← Poprzednia',()=>{state.page--;load()},state.page<=0));controls.append(el('span',`Strona ${state.page+1} z ${Math.max(1,Math.ceil(state.total/50))}`));controls.append(button('Następna →',()=>{state.page++;load()},(state.page+1)*50>=state.total));container.append(controls)
  }
