@@ -113,7 +113,12 @@
    if(m.source_starts_at&&Date.parse(m.source_starts_at)!==Date.parse(m.starts_at))detail.append(el('p',`Inny termin według dostawcy: ${dateTime(m.source_starts_at)}. Rozliczenie wymaga weryfikacji.`));
    if(m.source_score_home!=null&&m.source_score_away!=null)detail.append(el('p',`Wynik dostawcy: ${m.source_score_home} : ${m.source_score_away}${m.status!=='finished'?' (niepotwierdzony do rozliczenia)':''}`));
    if(m.score_home!=null&&m.score_away!=null)detail.append(el('p',`${m.source_provider==='openfootball'?'Wynik':'Wynik zatwierdzony'}: ${m.score_home} : ${m.score_away}`));else if(m.result)detail.append(el('p',`Rozstrzygnięcie: ${m.result}`));
-   if(m.participants_search)detail.append(el('p',`Zawodnicy: ${m.participants_search}`));container.append(detail)}
+   if(m.participants_search)detail.append(el('p',`Zawodnicy: ${m.participants_search}`));
+   const kickoff=Date.parse(m.starts_at||'');
+   const hasOdds=[m.odds_1,m.odds_x,m.odds_2].some(value=>value!=null&&Number.isFinite(Number(value))&&Number(value)>=1);
+   const hasBetMarket=Number.isSafeInteger(Number(m.id))&&m.betting_enabled===true&&hasOdds&&m.status==='scheduled'&&!m.source_needs_review&&(!m.source_status||m.source_status==='scheduled')&&Number.isFinite(kickoff)&&kickoff>Date.now();
+   if(hasBetMarket){const bet=button('🎯 Obstaw ten mecz',()=>{if(window.SV27BetsEntry?.openFixture)window.SV27BetsEntry.openFixture(m);else alert('Moduł kuponów nie został wczytany. Odśwież stronę i spróbuj ponownie.')});detail.append(bet)}
+   container.append(detail)}
   const controls=el('div',null,'sv27-cal-row');controls.append(button('← Poprzednia',()=>{state.page--;load()},state.page<=0));controls.append(el('span',`Strona ${state.page+1} z ${Math.max(1,Math.ceil(state.total/50))}`));controls.append(button('Następna →',()=>{state.page++;load()},(state.page+1)*50>=state.total));container.append(controls)
  }
  function drawGrid(root){const {start,end}=span(),grid=el('div',null,'sv27-cal-grid');let d=localDay(start);if(state.mode==='month')d.setDate(d.getDate()-(d.getDay()+6)%7);const n=state.mode==='week'?7:42;for(let i=0;i<n;i++){const day=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i),key=dateInput(day),count=state.days[key]||0;const b=button(day.toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'short'})+(count?` · ${count}`:''),()=>{state.day=day;state.mode='day';state.page=0;load()});if(day<start||day>=end)b.classList.add('sv27-cal-outside');grid.append(b)}root.append(grid)}
