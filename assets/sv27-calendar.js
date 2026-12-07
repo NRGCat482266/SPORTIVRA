@@ -114,7 +114,7 @@
    if(m.source_score_home!=null&&m.source_score_away!=null)detail.append(el('p',`Wynik dostawcy: ${m.source_score_home} : ${m.source_score_away}${m.status!=='finished'?' (niepotwierdzony do rozliczenia)':''}`));
    if(m.score_home!=null&&m.score_away!=null)detail.append(el('p',`${m.source_provider==='openfootball'?'Wynik':'Wynik zatwierdzony'}: ${m.score_home} : ${m.score_away}`));else if(m.result)detail.append(el('p',`Rozstrzygnięcie: ${m.result}`));
    if(m.participants_search)detail.append(el('p',`Zawodnicy: ${m.participants_search}`));
-   if(phase(m)==='scheduled'){const bet=button('🎯 Obstaw',()=>{if(window.SV27BetsEntry?.openFixture)window.SV27BetsEntry.openFixture(m);else alert('Moduł kuponów nie został wczytany. Odśwież stronę i spróbuj ponownie.')});detail.append(bet)}
+   if(phase(m)==='scheduled'&&Number.isSafeInteger(Number(m.id))&&Number(m.id)>0){const bet=button('🎯 Obstaw',()=>{if(window.SV27BetsEntry?.openFixture)window.SV27BetsEntry.openFixture(m);else alert('Moduł kuponów nie został wczytany. Odśwież stronę i spróbuj ponownie.')});detail.append(bet)}else if(phase(m)==='scheduled'){detail.append(el('p','Mecz z terminarza informacyjnego. Typowanie pojawi się po zapisaniu zweryfikowanego meczu w Supabase.'))}
    container.append(detail)}
   const controls=el('div',null,'sv27-cal-row');controls.append(button('← Poprzednia',()=>{state.page--;load()},state.page<=0));controls.append(el('span',`Strona ${state.page+1} z ${Math.max(1,Math.ceil(state.total/50))}`));controls.append(button('Następna →',()=>{state.page++;load()},(state.page+1)*50>=state.total));container.append(controls)
  }

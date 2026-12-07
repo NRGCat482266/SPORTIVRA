@@ -4,7 +4,6 @@
  if(typeof tabs!=='function')return;
  const player=typeof renderPlayer==='function';
  const groups=player?{
-  'FOOT AI':['🤖 FOOT AI 2.5','Inne opcje FOOT AI'],
   '🔔 Powiadomienia':['🔔 Powiadomienia 2.5','Aktywność na tym urządzeniu'],
   '🎁 Nagrody':['🎁 Start i nagrody','Odznaki i misje startowe']
  }:{};
