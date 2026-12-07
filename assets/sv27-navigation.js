@@ -24,9 +24,18 @@
   });
  };
  if(player){
-  if(typeof PAGES!=='undefined'&&Array.isArray(PAGES)&&!PAGES.includes('🎪 Eventy'))PAGES.push('🎪 Eventy');
+  if(typeof PAGES!=='undefined'&&Array.isArray(PAGES)){
+   if(!PAGES.includes('🎪 Eventy'))PAGES.push('🎪 Eventy');
+   if(!PAGES.includes('🎟️ Kupony'))PAGES.splice(Math.max(0,PAGES.indexOf('⚽ Obstawianie')+1),0,'🎟️ Kupony');
+  }
   const prior=renderPlayer;
   renderPlayer=function(){
+   if(active==='🎟️ Kupony'){
+    tabs(PAGES,renderPlayer);
+    if(globalThis.SV27BetsEntry?.openFixture)globalThis.SV27BetsEntry.openFixture();
+    else {const view=document.getElementById('view');if(view)view.textContent='Moduł kuponów jeszcze się ładuje. Otwórz zakładkę ponownie za chwilę.'}
+    return;
+   }
    if(active==='🎪 Eventy'){
     tabs(PAGES,renderPlayer);
     if(globalThis.SV27Events?.open)globalThis.SV27Events.open();
