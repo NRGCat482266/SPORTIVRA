@@ -8,12 +8,15 @@
   '🎁 Nagrody':['🎁 Start i nagrody','Odznaki i misje startowe']
  }:{};
  const parentFor=Object.fromEntries(Object.entries(groups).map(([parent,entry])=>[entry[0],parent]));
+ // Player items marked in black on the supplied navigation screenshot.
+ // Their underlying code remains in place; only these navigation entries are removed.
+ const removedPlayerTabs=new Set(['🎟️ Kupony','🌟 Sezon','Odznaki','Misje','Quiz','📰 SPORTIVRA NEWS','💾 Kopia postępów','📊 Moje statystyki']);
  const label=text=>String(text).replace(/^\s*\d{1,2}\.\s+/,'').replace(/\s+(?:v\s*)?2\.[4567](?:\.\d+)?\s*$/i,'').trim();
  const originalTabs=tabs;
  tabs=function(pages,render){
   // Only merge known related screens and exact duplicate entries: similarly named
   // screens may represent different data and must remain accessible.
-  const visible=[...new Set(pages)].filter(p=>!parentFor[p]||!pages.includes(parentFor[p]));
+  const visible=[...new Set(pages)].filter(p=>(!player||!removedPlayerTabs.has(p))&&(!parentFor[p]||!pages.includes(parentFor[p])));
   originalTabs(visible,render);
   const nav=document.getElementById('nav');if(!nav)return;
   const activeParent=parentFor[typeof active==='undefined'?'':active];
